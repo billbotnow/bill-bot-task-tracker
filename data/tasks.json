@@ -1,0 +1,38 @@
+{
+  "tasks": [
+    {
+      "id": "task-001",
+      "title": "Build Task Tracker Application",
+      "description": "Create a beautiful, Notion-style task tracking dashboard for AI agents with dark mode, authentication, and real-time updates.",
+      "status": "in-progress",
+      "priority": "high",
+      "assignedAgentId": "agent-main",
+      "assignedAgentName": "Bill Bot",
+      "subtasks": [
+        { "id": "st-001", "title": "Set up Next.js project", "completed": true, "createdAt": "2026-03-31T17:00:00Z", "completedAt": "2026-03-31T17:04:00Z" },
+        { "id": "st-002", "title": "Create GitHub repo", "completed": true, "createdAt": "2026-03-31T17:00:00Z", "completedAt": "2026-03-31T17:05:00Z" },
+        { "id": "st-003", "title": "Connect Vercel deployment", "completed": true, "createdAt": "2026-03-31T17:00:00Z", "completedAt": "2026-03-31T17:25:00Z" },
+        { "id": "st-004", "title": "Build core UI components", "completed": false, "createdAt": "2026-03-31T17:00:00Z" },
+        { "id": "st-005", "title": "Implement authentication", "completed": false, "createdAt": "2026-03-31T17:00:00Z" },
+        { "id": "st-006", "title": "Add task CRUD operations", "completed": false, "createdAt": "2026-03-31T17:00:00Z" }
+      ],
+      "createdAt": "2026-03-31T16:00:00Z",
+      "updatedAt": "2026-03-31T17:27:00Z",
+      "dueDate": "2026-04-01T00:00:00Z",
+      "tags": ["project", "priority"],
+      "notes": "First major project for Bill Bot. Using Next.js, Tailwind, and JSON storage."
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-main",
+      "name": "Bill Bot",
+      "type": "main",
+      "status": "working",
+      "currentTaskId": "task-001",
+      "lastActive": "2026-03-31T17:27:00Z"
+    }
+  ],
+  "lastUpdated": "2026-03-31T17:27:00Z",
+  "version": 1
+}
