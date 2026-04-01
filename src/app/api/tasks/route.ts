@@ -1,14 +1,23 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getTasks, createTask } from '@/lib/store';
 import { getSession } from '@/lib/auth';
+import { BoardId, BOARD_IDS } from '@/lib/types';
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
   
-  const tasks = getTasks();
+  const { searchParams } = new URL(request.url);
+  const boardId = searchParams.get('board') as BoardId | null;
+  
+  // Validate board ID if provided
+  if (boardId && !BOARD_IDS.includes(boardId)) {
+    return NextResponse.json({ error: 'Invalid board ID' }, { status: 400 });
+  }
+  
+  const tasks = getTasks(boardId || undefined);
   return NextResponse.json(tasks);
 }
 
@@ -20,7 +29,15 @@ export async function POST(request: NextRequest) {
   
   try {
     const body = await request.json();
-    const task = createTask({
+    
+    // Validate board ID
+    const boardId = body.boardId || 'general';
+    if (!BOARD_IDS.includes(boardId)) {
+      return NextResponse.json({ error: 'Invalid board ID' }, { status: 400 });
+    }
+    
+    const task = await createTask({
+      boardId,
       title: body.title || 'New Task',
       description: body.description || '',
       status: body.status || 'backlog',

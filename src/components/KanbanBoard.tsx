@@ -1,11 +1,15 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Task, TaskStatus, STATUS_ORDER, STATUS_LABELS } from '@/lib/types';
+import { Task, TaskStatus, STATUS_ORDER, STATUS_LABELS, BoardId } from '@/lib/types';
 import TaskCard from './TaskCard';
 import TaskModal from './TaskModal';
 
-export default function KanbanBoard() {
+interface KanbanBoardProps {
+  boardId?: BoardId;
+}
+
+export default function KanbanBoard({ boardId = 'general' }: KanbanBoardProps) {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedTask, setSelectedTask] = useState<Task | null>(null);
@@ -13,7 +17,8 @@ export default function KanbanBoard() {
 
   const fetchTasks = async () => {
     try {
-      const res = await fetch('/api/tasks');
+      const url = boardId ? `/api/tasks?board=${boardId}` : '/api/tasks';
+      const res = await fetch(url);
       if (res.ok) {
         const data = await res.json();
         setTasks(data);
@@ -30,7 +35,7 @@ export default function KanbanBoard() {
     // Refresh every 30 seconds
     const interval = setInterval(fetchTasks, 30000);
     return () => clearInterval(interval);
-  }, []);
+  }, [boardId]);
 
   const handleUpdateTask = async (id: string, updates: Partial<Task>) => {
     try {
@@ -58,6 +63,7 @@ export default function KanbanBoard() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          boardId,
           title: 'New Task',
           description: '',
           status: 'backlog',

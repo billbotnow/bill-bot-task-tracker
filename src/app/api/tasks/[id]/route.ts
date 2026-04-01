@@ -34,7 +34,7 @@ export async function PATCH(
   
   try {
     const updates = await request.json();
-    const task = updateTask(id, updates);
+    const task = await updateTask(id, updates);
     
     if (!task) {
       return NextResponse.json({ error: 'Task not found' }, { status: 404 });
@@ -57,7 +57,7 @@ export async function DELETE(
   }
   
   const { id } = await params;
-  const deleted = deleteTask(id);
+  const deleted = await deleteTask(id);
   
   if (!deleted) {
     return NextResponse.json({ error: 'Task not found' }, { status: 404 });
